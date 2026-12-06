@@ -391,7 +391,7 @@ var CONFIG = {
   MODELS_SHEET: "Models",  // شيت الموديلات (الأعمدة: Model | Type | Price)
   DESIGNS_SHEET: "Designs",// شيت الديزاينات (الأعمدة: Name | Image link | Page | Order)
   ORDERS_URL: "https://script.google.com/macros/s/AKfycbzveJBgdDlXg-tPwgfZq40a1IxkyAb0p6WbIrj55rsjSIcd_fdB5HD0L3wtEzjXKUaR/exec",
-  WHATSAPP: "",            // رقمك بصيغة دولية من غير + ولا أصفار، مثال: 201012345678
+  WHATSAPP: "https://wa.me/message/C63VYUNFJ4PUO1",            // رقمك بصيغة دولية من غير + ولا أصفار، مثال: 201012345678
   INSTAGRAM: "https://www.instagram.com/roma_8_phone/",  // رابط صفحة إنستجرام
   TIKTOK: "https://www.tiktok.com/@roma8phone",  // رابط صفحة تيك توك
   SHIPPING: 60,            // سعر التوصيل (بيتضاف مرة واحدة على الأوردر)
@@ -743,7 +743,7 @@ function wire(){
     go("models");
   };
   $("lnkIg").href=CONFIG.INSTAGRAM; $("lnkTt").href=CONFIG.TIKTOK;
-  $("lnkWa").href=CONFIG.WHATSAPP?("https://wa.me/"+CONFIG.WHATSAPP):"#";
+  $("lnkWa").href=CONFIG.WHATSAPP?(/^https?:/.test(CONFIG.WHATSAPP)?CONFIG.WHATSAPP:"https://wa.me/"+CONFIG.WHATSAPP):"#";
   window.addEventListener("hashchange",render);
 }
 
